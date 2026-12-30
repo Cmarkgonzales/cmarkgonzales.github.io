@@ -1,0 +1,138 @@
+{
+  "aboutMe": {
+    "eyebrow": "Who I Am",
+    "headline": "Full Stack Software Engineer",
+    "caption": "Architecture. Delivery. AI systems.",
+    "valueProposition": "I own software from architecture to production, building AI-powered products and reliable backend systems that automate complex business workflows.",
+    "experienceSummary": "Across 5+ years, I have grown from frontend intern to full-stack engineer with ownership of technical decisions. I built and optimized B2B and workforce platforms, then owned the design and delivery of core features for an AI-powered CRM with conversational voice automation.",
+    "highlights": [
+      {
+        "title": "Technical ownership",
+        "description": "Turn business requirements into architecture and carry features through to production."
+      },
+      {
+        "title": "AI & voice integration",
+        "description": "Connect LLMs and conversational voice AI to real CRM and customer workflows."
+      },
+      {
+        "title": "Backend & APIs",
+        "description": "Build maintainable APIs, async job pipelines, and integrations in TypeScript and Python."
+      },
+      {
+        "title": "Production reliability",
+        "description": "Improve performance, observability, and code quality so systems hold up in production."
+      }
+    ],
+    "quote": "Great software isn't measured by the amount of code written. It's measured by how reliably it solves real problems.",
+    "imageUrl": "assets/profile.png",
+    "imageAlt": "Portrait of Christian Mark Gonzales",
+    "resumeLabel": "Download Resume"
+  },
+  "experiences": [
+    {
+      "company": "LeadAI",
+      "position": "Full Stack Software Engineer",
+      "duration": "Jun 2025 – Jun 2026",
+      "location": "Remote, Australia",
+      "projects": [
+        { "name": "LeadAI", "url": "https://www.leadai.com.au/" }
+      ],
+      "summary": "Owned the design, architecture, and delivery of core features for an AI-powered CRM and voice automation platform.",
+      "metrics": [],
+      "responsibilities": [
+        {
+          "title": "Architecture & Ownership",
+          "description": "Drove technical decisions and translated business requirements into scalable solutions, owning features from design through production."
+        },
+        {
+          "title": "AI Voice Integration",
+          "description": "Built conversational AI for automated customer interactions by integrating LLMs with Vapi, Ultravox, Twilio, and ElevenLabs."
+        },
+        {
+          "title": "Product Engineering",
+          "description": "Designed and delivered end-to-end CRM features for lead management, operational workflows, and reporting."
+        },
+        {
+          "title": "Backend & Integrations",
+          "description": "Developed REST APIs, microservices, and BullMQ job pipelines with NestJS, PostgreSQL, and Supabase to orchestrate CRM automation and third-party integrations."
+        },
+        {
+          "title": "Reliability & Quality",
+          "description": "Strengthened production reliability with Docker-based deployments, code reviews, and observability through Sentry and Grafana Loki."
+        }
+      ],
+      "technologies": [
+        "TypeScript",
+        "Node.js",
+        "NestJS",
+        "React",
+        "PostgreSQL",
+        "Supabase",
+        "BullMQ",
+        "LLM Integration",
+        "Vapi",
+        "Ultravox",
+        "Twilio",
+        "ElevenLabs",
+        "Docker",
+        "Sentry",
+        "Grafana Loki"
+      ]
+    },
+    {
+      "company": "BPOSeats",
+      "position": "Full Stack Developer",
+      "duration": "Jun 2021 – Jun 2025",
+      "location": "Cebu, Philippines",
+      "progression": [
+        { "position": "Frontend Developer Intern" },
+        { "position": "Frontend Developer", "duration": "Jun 2021 – Jul 2022" },
+        { "position": "Full Stack Developer", "duration": "Aug 2022 – Jun 2025" }
+      ],
+      "projects": [
+        { "name": "HQZen", "url": "https://hqzen.com/" },
+        { "name": "Scalema", "url": "https://scalema.com/" }
+      ],
+      "summary": "Progressed from intern to full-stack developer, building and optimizing web applications across the interface, API, and database layers.",
+      "metrics": [
+        { "value": "50%", "label": "Query performance gain" },
+        { "value": "30%", "label": "Faster page loads" },
+        { "value": "25%", "label": "Fewer support tickets" }
+      ],
+      "responsibilities": [
+        {
+          "title": "Performance Optimization",
+          "description": "Tuned Django ORM queries, PostgreSQL indexes, and REST APIs to cut page load times and improve backend efficiency."
+        },
+        {
+          "title": "Full-Stack Development",
+          "description": "Built and maintained features with Vue.js, Django, and PostgreSQL, including dynamic forms and real-time updates."
+        },
+        {
+          "title": "Frontend Engineering",
+          "description": "Created reusable Vue.js components with Vuex state management and fixed critical UI bugs that drove support tickets."
+        },
+        {
+          "title": "Technical SEO",
+          "description": "Implemented JSON-LD structured data and optimized on-page metadata to improve search visibility."
+        },
+        {
+          "title": "Quality & Collaboration",
+          "description": "Maintained stability through unit tests, code reviews, and CI/CD, working with product, design, and QA in an Agile team."
+        }
+      ],
+      "technologies": [
+        "JavaScript",
+        "Vue.js",
+        "Vuex",
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "REST APIs",
+        "JSON-LD",
+        "Docker",
+        "CI/CD"
+      ]
+    }
+  ]
+}

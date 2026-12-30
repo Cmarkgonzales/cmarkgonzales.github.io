@@ -10,6 +10,7 @@ export const constantsStore = reactive({
     resumeLink: DEFAULT_RESUME_LINK,
     experiences: [],
     projects: [],
+    skillsSection: {},
     mainSkills: [],
     additionalSkills: [],
     contact: {},

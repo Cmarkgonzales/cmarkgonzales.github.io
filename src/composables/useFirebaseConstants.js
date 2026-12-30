@@ -23,6 +23,7 @@ const fetchConstants = async () => {
             constantsStore.resumeLink = data.resumeLink || DEFAULT_RESUME_LINK;
             constantsStore.experiences = data.experiences || [];
             constantsStore.projects = data.myProjects || [];
+            constantsStore.skillsSection = data.skillsSection || {};
             constantsStore.mainSkills = data.mainSkills || [];
             constantsStore.additionalSkills = data.additionalSkills || [];
             constantsStore.contact = data.contactDetails || {};

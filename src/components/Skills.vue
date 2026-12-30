@@ -1,57 +1,102 @@
 <template>
     <Section id="skills" bg="surface">
         <SectionHeader
-            title="My Expertise"
-            subTitle="Technical Skills"
+            class="!mb-10 md:!mb-12"
+            :title="skills.eyebrow"
+            :subTitle="skills.title"
             subTitleColor="text-text-primary"
         />
 
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 lg:gap-10">
-            <div
-                v-for="(skill, index) in mainSkills"
-                :key="`skill-${index}`"
-                class="rounded-xl border border-border-subtle surface-glass p-6 md:p-7"
+        <div class="mx-auto max-w-6xl space-y-8 md:space-y-10">
+            <ul
+                v-if="skills.groups.length"
+                class="surface-glass divide-y divide-border-subtle rounded-xl border border-border-subtle shadow-soft-dark"
+                aria-label="Production technologies"
                 data-reveal="fade-up"
-                :style="{ '--reveal-delay': `${120 + index * 90}ms` }"
             >
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-ncs-blue/15 border border-ncs-blue/35">
-                        <font-awesome-icon class="text-ncs-blue text-lg" :icon="['fas', skill.icon]" />
-                    </div>
-                    <h3 class="text-xl font-bold text-text-primary">
-                        {{ skill.category }}
-                    </h3>
-                </div>
-                <div class="space-y-4">
-                    <SkillProficiencyBar
-                        v-for="(item, idx) in skill.skills"
-                        :key="`skill-item-${skill.color}-${idx}`"
-                        :name="item.name"
-                        :level="item.level"
-                        :proficiency="resolveProficiency(item)"
-                        :fill-class="barFillClass(skill.color)"
-                    />
-                </div>
-            </div>
-        </div>
-
-        <div
-            class="mt-16"
-            data-reveal="fade-up"
-            :style="{ '--reveal-delay': '180ms' }"
-        >
-            <h3 class="text-xl font-bold text-text-primary mb-6 text-center">Additional Skills</h3>
-            <div class="flex flex-wrap justify-center gap-3" role="list" aria-label="Additional skills">
-                <span
-                    v-for="(tag, index) in additionalSkills"
-                    :key="`tag-${tag.name}`"
-                    role="listitem"
-                    class="additional-skill-chip inline-flex items-center rounded-full px-3.5 py-1.5 text-xs md:text-sm font-medium border border-border-subtle bg-white/6 text-text-secondary"
-                    :class="{ 'additional-skill-chip--animated': !isReducedMotion }"
-                    :style="{ '--chip-delay': `${(index % 8) * 0.45}s` }"
+                <li
+                    v-for="(group, index) in skills.groups"
+                    :key="`group-${index}`"
+                    class="grid gap-3 px-5 py-4 sm:px-7 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-center lg:gap-8"
                 >
-                    {{ tag.name }}
-                </span>
+                    <div class="flex items-start gap-4">
+                        <span
+                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-ncs-blue/35 bg-ncs-blue/15 text-sky-cyan"
+                            aria-hidden="true"
+                        >
+                            <font-awesome-icon :icon="['fas', group.icon]" />
+                        </span>
+                        <div class="min-w-0">
+                            <h3 class="text-base font-semibold text-text-primary">{{ group.title }}</h3>
+                            <p v-if="group.description" class="mt-0.5 text-sm leading-relaxed text-text-secondary">
+                                {{ group.description }}
+                            </p>
+                        </div>
+                    </div>
+                    <ul class="flex flex-wrap gap-2" :aria-label="`${group.title} technologies`">
+                        <li
+                            v-for="tech in group.technologies"
+                            :key="tech"
+                            class="rounded-md border border-border-subtle bg-white/5 px-2.5 py-1 font-mono text-xs text-text-primary sm:text-[0.8rem]"
+                        >
+                            {{ tech }}
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div
+                v-if="skills.workflow.steps.length"
+                class="surface-glass rounded-xl border border-border-subtle p-5 shadow-soft-dark sm:p-7 lg:p-8"
+                data-reveal="fade-up"
+            >
+                <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+                    <div class="min-w-0 max-w-2xl flex-1">
+                        <h3 class="text-xl font-bold text-text-primary sm:text-2xl">{{ skills.workflow.title }}</h3>
+                        <p v-if="skills.workflow.summary" class="mt-2 text-sm leading-relaxed text-text-secondary sm:text-base">
+                            {{ skills.workflow.summary }}
+                        </p>
+                    </div>
+                    <ul v-if="skills.workflow.tools.length" class="flex flex-wrap gap-2 lg:max-w-sm lg:shrink-0 lg:justify-end" aria-label="AI development tools">
+                        <li
+                            v-for="tool in skills.workflow.tools"
+                            :key="tool"
+                            class="inline-flex items-center gap-2 rounded-full border border-sky-cyan/30 bg-ncs-blue/20 px-3 py-1 text-sm font-medium text-sky-cyan"
+                        >
+                            <font-awesome-icon class="text-xs" icon="fas fa-terminal" aria-hidden="true" />
+                            {{ tool }}
+                        </li>
+                    </ul>
+                </div>
+
+                <ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]">
+                    <li
+                        v-for="(step, index) in skills.workflow.steps"
+                        :key="`step-${index}`"
+                        class="rounded-lg border border-border-subtle border-t-2 border-t-ncs-blue bg-surface-1/60 p-4 sm:max-lg:odd:last:col-span-2"
+                    >
+                        <h4 class="flex items-baseline gap-2 text-base font-semibold text-text-primary">
+                            <span class="font-mono text-xs text-text-muted" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
+                            {{ step.title }}
+                        </h4>
+                        <dl class="mt-3 space-y-3 text-sm leading-relaxed">
+                            <div v-if="step.ai">
+                                <dt class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sky-cyan">
+                                    <font-awesome-icon icon="fas fa-robot" aria-hidden="true" />
+                                    AI assists
+                                </dt>
+                                <dd class="mt-1 text-text-secondary">{{ step.ai }}</dd>
+                            </div>
+                            <div v-if="step.human">
+                                <dt class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-chinese-bronze">
+                                    <font-awesome-icon icon="fas fa-user-check" aria-hidden="true" />
+                                    I own
+                                </dt>
+                                <dd class="mt-1 text-text-primary">{{ step.human }}</dd>
+                            </div>
+                        </dl>
+                    </li>
+                </ol>
             </div>
         </div>
     </Section>
@@ -60,70 +105,9 @@
 <script setup>
     import { computed } from 'vue';
     import { constantsStore } from '@/store';
+    import { normalizeSkillsSection } from '@/utils/skills';
     import SectionHeader from '@/generics/SectionHeader.vue';
     import Section from '@/components/ui/Section.vue';
-    import SkillProficiencyBar from '@/components/SkillProficiencyBar.vue';
-    import { useMotion } from '@/composables/useMotion';
-    import { resolveProficiency } from '@/utils/skillProficiency';
 
-    const mainSkills = computed(() => constantsStore.mainSkills);
-    const additionalSkills = computed(() => constantsStore.additionalSkills);
-    const { isReducedMotion } = useMotion();
-
-    const barFillClass = (color) => {
-        const map = {
-            'ncs-blue': 'bg-gradient-to-r from-ncs-blue to-sky-cyan',
-            'ocean-blue': 'bg-gradient-to-r from-ocean-blue to-ncs-blue',
-            'chinese-bronze': 'bg-gradient-to-r from-chinese-bronze to-dark-bronze',
-            'sky-cyan': 'bg-gradient-to-r from-sky-cyan to-ncs-blue',
-            'dark-bronze': 'bg-gradient-to-r from-dark-bronze to-chinese-bronze',
-        };
-        return map[color] ?? map['ncs-blue'];
-    };
+    const skills = computed(() => normalizeSkillsSection(constantsStore.skillsSection));
 </script>
-
-<style scoped>
-    .additional-skill-chip {
-        transition:
-            transform 0.3s ease,
-            border-color 0.3s ease,
-            color 0.3s ease,
-            box-shadow 0.3s ease,
-            background-color 0.3s ease;
-    }
-
-    .additional-skill-chip:hover {
-        transform: translateY(-2px);
-        border-color: rgba(4, 138, 191, 0.4);
-        color: var(--color-text-primary);
-        background-color: rgba(4, 138, 191, 0.1);
-        box-shadow:
-            0 0 0 1px rgba(4, 138, 191, 0.18),
-            0 6px 18px rgba(4, 138, 191, 0.1);
-    }
-
-    @keyframes skillChipDrift {
-        0%, 100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-3px);
-        }
-    }
-
-    .additional-skill-chip--animated {
-        animation: skillChipDrift 4.8s ease-in-out infinite;
-        animation-delay: var(--chip-delay, 0s);
-    }
-
-    .additional-skill-chip--animated:hover {
-        animation-play-state: paused;
-        transform: translateY(-3px);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .additional-skill-chip--animated {
-            animation: none;
-        }
-    }
-</style>

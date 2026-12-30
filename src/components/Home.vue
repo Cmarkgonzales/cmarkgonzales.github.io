@@ -138,6 +138,7 @@
 <script setup>
     import { onMounted, onBeforeUnmount, computed, ref, watch, defineAsyncComponent } from 'vue';
     import { constantsStore } from '@/store';
+    import { normalizeExperiences } from '@/utils/experience';
     import Button from '@/components/ui/Button.vue';
     import { useMagneticButton } from '@/composables/useMagneticButton';
     import { useMotion } from '@/composables/useMotion';
@@ -210,11 +211,12 @@
         const names = [];
         const seen = new Set();
 
-        for (const item of constantsStore.experiences ?? []) {
-            const name = typeof item?.project?.name === 'string' ? item.project.name.trim() : '';
-            if (!name || seen.has(name)) continue;
-            seen.add(name);
-            names.push(name);
+        for (const item of normalizeExperiences(constantsStore.experiences)) {
+            for (const { name } of item.projects) {
+                if (seen.has(name)) continue;
+                seen.add(name);
+                names.push(name);
+            }
         }
 
         return names.length > 0 ? names.join(' · ') : 'Production platforms and APIs';

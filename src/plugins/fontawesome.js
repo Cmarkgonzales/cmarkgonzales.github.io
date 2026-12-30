@@ -10,6 +10,7 @@ import {
     faBookOpen, faCopy, faCheckCircle, faLink,
     faChevronUp, faChevronDown,
     faTerminal, faGripVertical,
+    faRobot, faGaugeHigh, faUserCheck,
 } from '@fortawesome/free-solid-svg-icons'
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
 
@@ -37,6 +38,9 @@ library.add(
     faChevronDown,
     faTerminal,
     faGripVertical,
+    faRobot,
+    faGaugeHigh,
+    faUserCheck,
     faGithub,
     faLinkedin
 )
